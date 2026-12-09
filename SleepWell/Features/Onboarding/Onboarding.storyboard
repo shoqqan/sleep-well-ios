@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="c93-45-4c6">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="732-68-53f">
+            <objects>
+                <navigationController storyboardIdentifier="OnboardingNavigation" automaticallyAdjustsScrollViewInsets="NO" id="c93-45-4c6" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="7dd-66-9b4">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="e52-58-65f" kind="relationship" relationship="rootViewController" id="7f4-a1-eba"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="f2c-5f-d15" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="-900"/>
+        </scene>
+        <!--BirthYearViewController-->
+        <scene sceneID="076-6d-56e">
+            <objects>
+                <viewController storyboardIdentifier="BirthYear" id="e52-58-65f" customClass="BirthYearViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="40d-b3-583">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="674-9f-99f">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="STEP 1 OF 3" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="183-08-e41">
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                        <color key="textColor" name="Purple400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Enter your birth year" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0a2-60-54f">
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We will tailor your sleep schedule to your age." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c2d-65-028">
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="Gray400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="11a-45-532">
+                                <accessibility key="accessibilityConfiguration" identifier="onboarding.yearPicker"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="e52-58-65f" id="c6f-24-ea0"/>
+                                    <outlet property="delegate" destination="e52-58-65f" id="7a4-07-fcd"/>
+                                </connections>
+                            </pickerView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" customClass="PrimaryButton" customModule="SleepWell" customModuleProvider="target" id="aeb-c8-a95">
+                                <accessibility key="accessibilityConfiguration" identifier="onboarding.continue1"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="d5b-6c-eb4"/>
+                                </constraints>
+                                <state key="normal" title="Continue"/>
+                                <connections>
+                                    <segue destination="c75-fc-830" kind="show" identifier="showSleepGoal" id="812-dc-18b"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="e74-3a-601"/>
+                        <constraints>
+                            <constraint firstItem="674-9f-99f" firstAttribute="top" secondItem="e74-3a-601" secondAttribute="top" constant="16" id="d10-c9-00f"/>
+                            <constraint firstItem="674-9f-99f" firstAttribute="leading" secondItem="e74-3a-601" secondAttribute="leading" constant="24" id="f78-7c-f1a"/>
+                            <constraint firstItem="e74-3a-601" firstAttribute="trailing" secondItem="674-9f-99f" secondAttribute="trailing" constant="24" id="808-ea-d1e"/>
+                            <constraint firstItem="aeb-c8-a95" firstAttribute="leading" secondItem="e74-3a-601" secondAttribute="leading" constant="24" id="249-c8-d9f"/>
+                            <constraint firstItem="e74-3a-601" firstAttribute="trailing" secondItem="aeb-c8-a95" secondAttribute="trailing" constant="24" id="622-f6-400"/>
+                            <constraint firstItem="e74-3a-601" firstAttribute="bottom" secondItem="aeb-c8-a95" secondAttribute="bottom" constant="16" id="3c9-fa-168"/>
+                            <constraint firstItem="11a-45-532" firstAttribute="leading" secondItem="e74-3a-601" secondAttribute="leading" constant="24" id="ee5-c8-aaa"/>
+                            <constraint firstItem="e74-3a-601" firstAttribute="trailing" secondItem="11a-45-532" secondAttribute="trailing" constant="24" id="39b-dc-1a1"/>
+                            <constraint firstItem="11a-45-532" firstAttribute="top" secondItem="674-9f-99f" secondAttribute="bottom" relation="greaterThanOrEqual" constant="24" id="df9-8b-f7f"/>
+                            <constraint firstItem="aeb-c8-a95" firstAttribute="top" secondItem="11a-45-532" secondAttribute="bottom" relation="greaterThanOrEqual" constant="24" id="7b7-dd-0bc"/>
+                            <constraint firstItem="11a-45-532" firstAttribute="centerY" secondItem="e74-3a-601" secondAttribute="centerY" priority="750" id="ed7-7f-89a"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="860-ec-f06"/>
+                    <connections>
+                        <outlet property="yearPicker" destination="11a-45-532" id="875-4e-0d9"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="2b7-e2-703" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="450" y="0.0"/>
+        </scene>
+        <!--SleepGoalViewController-->
+        <scene sceneID="8fe-83-145">
+            <objects>
+                <viewController storyboardIdentifier="SleepGoal" id="c75-fc-830" customClass="SleepGoalViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="628-c2-e2a">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="869-99-c7a">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="STEP 2 OF 3" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="80a-6f-3ac">
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                        <color key="textColor" name="Purple400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="How much sleep do you usually get at night?" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dc4-34-0c3">
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="c87-02-22e">
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="0" translatesAutoresizingMaskIntoConstraints="NO" id="9b0-6a-8d8">
+                                        <accessibility key="accessibilityConfiguration" identifier="onboarding.option0"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="b3d-20-ecd"/>
+                                        </constraints>
+                                        <state key="normal" title="Option 0"/>
+                                        <buttonConfiguration key="configuration" style="tinted" title="Option 0" cornerStyle="capsule"><fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="17"/><color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></buttonConfiguration>
+                                        <connections>
+                                            <action selector="optionTapped:" destination="c75-fc-830" eventType="touchUpInside" id="288-49-f55"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="413-93-4b9">
+                                        <accessibility key="accessibilityConfiguration" identifier="onboarding.option1"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="700-86-cbe"/>
+                                        </constraints>
+                                        <state key="normal" title="Option 1"/>
+                                        <buttonConfiguration key="configuration" style="tinted" title="Option 1" cornerStyle="capsule"><fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="17"/><color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></buttonConfiguration>
+                                        <connections>
+                                            <action selector="optionTapped:" destination="c75-fc-830" eventType="touchUpInside" id="4db-9b-b8f"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="7a5-b5-99d">
+                                        <accessibility key="accessibilityConfiguration" identifier="onboarding.option2"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="fca-e5-642"/>
+                                        </constraints>
+                                        <state key="normal" title="Option 2"/>
+                                        <buttonConfiguration key="configuration" style="tinted" title="Option 2" cornerStyle="capsule"><fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="17"/><color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></buttonConfiguration>
+                                        <connections>
+                                            <action selector="optionTapped:" destination="c75-fc-830" eventType="touchUpInside" id="d7e-46-6c1"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="3" translatesAutoresizingMaskIntoConstraints="NO" id="98e-e9-c57">
+                                        <accessibility key="accessibilityConfiguration" identifier="onboarding.option3"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="b56-16-d3b"/>
+                                        </constraints>
+                                        <state key="normal" title="Option 3"/>
+                                        <buttonConfiguration key="configuration" style="tinted" title="Option 3" cornerStyle="capsule"><fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="17"/><color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></buttonConfiguration>
+                                        <connections>
+                                            <action selector="optionTapped:" destination="c75-fc-830" eventType="touchUpInside" id="773-aa-b87"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" customClass="PrimaryButton" customModule="SleepWell" customModuleProvider="target" id="a98-b3-323">
+                                <accessibility key="accessibilityConfiguration" identifier="onboarding.continue2"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="431-e3-29a"/>
+                                </constraints>
+                                <state key="normal" title="Continue"/>
+                                <connections>
+                                    <segue destination="3fe-63-94b" kind="show" identifier="showSchedule" id="619-37-aa4"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="096-fe-48b"/>
+                        <constraints>
+                            <constraint firstItem="869-99-c7a" firstAttribute="top" secondItem="096-fe-48b" secondAttribute="top" constant="16" id="78b-ce-5b7"/>
+                            <constraint firstItem="869-99-c7a" firstAttribute="leading" secondItem="096-fe-48b" secondAttribute="leading" constant="24" id="8ba-4f-175"/>
+                            <constraint firstItem="096-fe-48b" firstAttribute="trailing" secondItem="869-99-c7a" secondAttribute="trailing" constant="24" id="506-87-427"/>
+                            <constraint firstItem="c87-02-22e" firstAttribute="top" secondItem="869-99-c7a" secondAttribute="bottom" constant="32" id="ed9-27-cf5"/>
+                            <constraint firstItem="c87-02-22e" firstAttribute="leading" secondItem="096-fe-48b" secondAttribute="leading" constant="24" id="d86-b6-64d"/>
+                            <constraint firstItem="096-fe-48b" firstAttribute="trailing" secondItem="c87-02-22e" secondAttribute="trailing" constant="24" id="32d-79-e46"/>
+                            <constraint firstItem="a98-b3-323" firstAttribute="leading" secondItem="096-fe-48b" secondAttribute="leading" constant="24" id="854-0c-79f"/>
+                            <constraint firstItem="096-fe-48b" firstAttribute="trailing" secondItem="a98-b3-323" secondAttribute="trailing" constant="24" id="856-66-bbb"/>
+                            <constraint firstItem="096-fe-48b" firstAttribute="bottom" secondItem="a98-b3-323" secondAttribute="bottom" constant="16" id="60a-d0-8ed"/>
+                            <constraint firstItem="a98-b3-323" firstAttribute="top" secondItem="c87-02-22e" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="9e7-9c-73f"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="cff-6b-fda"/>
+                    <connections>
+                        <outletCollection property="optionButtons" destination="9b0-6a-8d8" collectionClass="NSMutableArray" id="467-a9-792"/>
+                        <outletCollection property="optionButtons" destination="413-93-4b9" collectionClass="NSMutableArray" id="30b-63-592"/>
+                        <outletCollection property="optionButtons" destination="7a5-b5-99d" collectionClass="NSMutableArray" id="c72-a8-93b"/>
+                        <outletCollection property="optionButtons" destination="98e-e9-c57" collectionClass="NSMutableArray" id="f92-f8-bb6"/>
+                        <outlet property="continueButton" destination="a98-b3-323" id="085-28-7f0"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="f54-fd-5a8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="0.0"/>
+        </scene>
+        <!--OnboardingScheduleViewController-->
+        <scene sceneID="7cf-76-23f">
+            <objects>
+                <viewController storyboardIdentifier="OnboardingSchedule" id="3fe-63-94b" customClass="OnboardingScheduleViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="50a-97-504">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="199-61-e18">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="STEP 3 OF 3" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="811-b0-82d">
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                        <color key="textColor" name="Purple400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Set your sleep schedule" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="729-f4-7ab">
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You can change it any time on the Tracker screen." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e2b-17-6bf">
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="Gray400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="d44-e8-daa">
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="135-48-aba">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="5ac-cf-fe9">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bedtime" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="874-d1-e5b">
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <datePicker contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" datePickerMode="time" style="compact" minuteInterval="5" translatesAutoresizingMaskIntoConstraints="NO" id="719-bd-e47">
+                                                        <accessibility key="accessibilityConfiguration" identifier="onboarding.bedtime"/>
+                                                        <connections>
+                                                            <action selector="timeChanged:" destination="3fe-63-94b" eventType="valueChanged" id="4ef-d9-2e6"/>
+                                                        </connections>
+                                                    </datePicker>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="5ac-cf-fe9" firstAttribute="leading" secondItem="135-48-aba" secondAttribute="leading" constant="16" id="c15-e2-4c6"/>
+                                            <constraint firstItem="135-48-aba" firstAttribute="trailing" secondItem="5ac-cf-fe9" secondAttribute="trailing" constant="16" id="79b-4d-e65"/>
+                                            <constraint firstItem="5ac-cf-fe9" firstAttribute="top" secondItem="135-48-aba" secondAttribute="top" constant="12" id="707-08-c06"/>
+                                            <constraint firstItem="135-48-aba" firstAttribute="bottom" secondItem="5ac-cf-fe9" secondAttribute="bottom" constant="12" id="0be-c6-18b"/>
+                                        </constraints>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="350-a2-979">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="b5a-4f-bb0">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Wake up" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="615-b0-5ee">
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <datePicker contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" datePickerMode="time" style="compact" minuteInterval="5" translatesAutoresizingMaskIntoConstraints="NO" id="21f-5e-723">
+                                                        <accessibility key="accessibilityConfiguration" identifier="onboarding.wake"/>
+                                                        <connections>
+                                                            <action selector="timeChanged:" destination="3fe-63-94b" eventType="valueChanged" id="b3a-85-06e"/>
+                                                        </connections>
+                                                    </datePicker>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="b5a-4f-bb0" firstAttribute="leading" secondItem="350-a2-979" secondAttribute="leading" constant="16" id="9a7-19-7ed"/>
+                                            <constraint firstItem="350-a2-979" firstAttribute="trailing" secondItem="b5a-4f-bb0" secondAttribute="trailing" constant="16" id="5f4-00-168"/>
+                                            <constraint firstItem="b5a-4f-bb0" firstAttribute="top" secondItem="350-a2-979" secondAttribute="top" constant="12" id="670-17-825"/>
+                                            <constraint firstItem="350-a2-979" firstAttribute="bottom" secondItem="b5a-4f-bb0" secondAttribute="bottom" constant="12" id="7ee-9c-b8e"/>
+                                        </constraints>
+                                    </view>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8h of sleep" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eb7-d0-29b">
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                        <color key="textColor" name="Green400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="092-a6-485">
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" name="Orange500"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="a5e-68-98e">
+                                        <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </activityIndicatorView>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" customClass="PrimaryButton" customModule="SleepWell" customModuleProvider="target" id="306-92-2ea">
+                                <accessibility key="accessibilityConfiguration" identifier="onboarding.finish"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="f41-4a-126"/>
+                                </constraints>
+                                <state key="normal" title="Start sleeping well"/>
+                                <connections>
+                                    <action selector="finishTapped:" destination="3fe-63-94b" eventType="touchUpInside" id="754-5b-7ba"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="4e3-84-127"/>
+                        <constraints>
+                            <constraint firstItem="199-61-e18" firstAttribute="top" secondItem="4e3-84-127" secondAttribute="top" constant="16" id="4a8-8b-3e7"/>
+                            <constraint firstItem="199-61-e18" firstAttribute="leading" secondItem="4e3-84-127" secondAttribute="leading" constant="24" id="ffc-58-508"/>
+                            <constraint firstItem="4e3-84-127" firstAttribute="trailing" secondItem="199-61-e18" secondAttribute="trailing" constant="24" id="903-d4-080"/>
+                            <constraint firstItem="d44-e8-daa" firstAttribute="top" secondItem="199-61-e18" secondAttribute="bottom" constant="32" id="352-a2-f58"/>
+                            <constraint firstItem="d44-e8-daa" firstAttribute="leading" secondItem="4e3-84-127" secondAttribute="leading" constant="24" id="474-ba-9e2"/>
+                            <constraint firstItem="4e3-84-127" firstAttribute="trailing" secondItem="d44-e8-daa" secondAttribute="trailing" constant="24" id="b78-a3-b2e"/>
+                            <constraint firstItem="306-92-2ea" firstAttribute="leading" secondItem="4e3-84-127" secondAttribute="leading" constant="24" id="6d1-bc-f24"/>
+                            <constraint firstItem="4e3-84-127" firstAttribute="trailing" secondItem="306-92-2ea" secondAttribute="trailing" constant="24" id="2be-4c-7a0"/>
+                            <constraint firstItem="4e3-84-127" firstAttribute="bottom" secondItem="306-92-2ea" secondAttribute="bottom" constant="16" id="412-af-7ee"/>
+                            <constraint firstItem="306-92-2ea" firstAttribute="top" secondItem="d44-e8-daa" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="b0a-7a-b68"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="545-e3-a0d"/>
+                    <connections>
+                        <outlet property="bedtimePicker" destination="719-bd-e47" id="203-31-253"/>
+                        <outlet property="wakePicker" destination="21f-5e-723" id="398-07-87b"/>
+                        <outlet property="durationLabel" destination="eb7-d0-29b" id="d61-58-faf"/>
+                        <outlet property="errorLabel" destination="092-a6-485" id="003-54-eb2"/>
+                        <outlet property="loadingIndicator" destination="a5e-68-98e" id="b84-7b-960"/>
+                        <outlet property="finishButton" destination="306-92-2ea" id="ece-9f-6a4"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="97a-f4-375" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1350" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <namedColor name="Gray400">
+            <color red="0.603922" green="0.631373" blue="0.682353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Green400">
+            <color red="0.317647" green="0.843137" blue="0.443137" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Orange500">
+            <color red="0.905882" green="0.505882" blue="0.098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple400">
+            <color red="0.662745" green="0.521569" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
