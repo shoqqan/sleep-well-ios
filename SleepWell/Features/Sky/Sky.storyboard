@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="eb6-df-63c">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="561-f6-883">
+            <objects>
+                <navigationController storyboardIdentifier="SkyNavigation" automaticallyAdjustsScrollViewInsets="NO" id="eb6-df-63c" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Sky" image="sparkles" catalog="system" id="269-20-019"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="83e-8a-5b3">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="c6f-27-08c" kind="relationship" relationship="rootViewController" id="a16-71-b44"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="b56-b1-ac0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="-900"/>
+        </scene>
+        <!--SkyViewController-->
+        <scene sceneID="ed7-23-e49">
+            <objects>
+                <viewController storyboardIdentifier="Sky" id="c6f-27-08c" customClass="SkyViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="4ea-ed-a38">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="bc8-6c-f9d">
+                                <segments><segment title="Week"/><segment title="Month"/></segments>
+                                <accessibility key="accessibilityConfiguration" identifier="sky.range"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="36" id="edb-82-a25"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="rangeChanged:" destination="c6f-27-08c" eventType="valueChanged" id="b7b-57-d3c"/>
+                                </connections>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e11-77-0a3">
+                                <accessibility key="accessibilityConfiguration" identifier="sky.period"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                <color key="textColor" name="Gray400"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eb9-3d-86d">
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="12" minimumInteritemSpacing="12" id="2fa-98-cd1"><size key="itemSize" width="110" height="148"/><size key="headerReferenceSize" width="0.0" height="0.0"/><size key="footerReferenceSize" width="0.0" height="0.0"/><inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/></collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="SkyNightCell" customClass="SkyNightCell" customModule="SleepWell" customModuleProvider="target" id="138-2a-550">
+                                        <rect key="frame" x="0.0" y="0.0" width="110" height="148"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="e88-64-e18">
+                                            <rect key="frame" x="0.0" y="0.0" width="110" height="148"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="511-ef-58c">
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="218-02-88c">
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sparkles" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="e7f-df-17f">
+                                                                    <color key="tintColor" name="Purple300"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" secondItem="e7f-df-17f" secondAttribute="height" multiplier="1:1" id="52e-bf-59a"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mon 21" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e4e-11-df4">
+                                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="7h 55m" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="95e-f3-781">
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                    <color key="textColor" name="Gray400"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bright" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="770-8e-e6d">
+                                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                                    <color key="textColor" name="Green400"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="e7f-df-17f" firstAttribute="width" secondItem="511-ef-58c" secondAttribute="width" multiplier="0.55" id="9fd-56-455"/>
+                                                        <constraint firstItem="218-02-88c" firstAttribute="centerX" secondItem="511-ef-58c" secondAttribute="centerX" id="6dd-ae-333"/>
+                                                        <constraint firstItem="218-02-88c" firstAttribute="centerY" secondItem="511-ef-58c" secondAttribute="centerY" id="706-bd-ec7"/>
+                                                        <constraint firstItem="218-02-88c" firstAttribute="leading" secondItem="511-ef-58c" secondAttribute="leading" relation="greaterThanOrEqual" constant="6" id="3d0-c9-6bd"/>
+                                                        <constraint firstItem="218-02-88c" firstAttribute="top" secondItem="511-ef-58c" secondAttribute="top" relation="greaterThanOrEqual" constant="6" id="e18-7a-4e2"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="511-ef-58c" firstAttribute="leading" secondItem="e88-64-e18" secondAttribute="leading" id="339-7b-92f"/>
+                                                <constraint firstItem="e88-64-e18" firstAttribute="trailing" secondItem="511-ef-58c" secondAttribute="trailing" id="78a-02-e5a"/>
+                                                <constraint firstItem="511-ef-58c" firstAttribute="top" secondItem="e88-64-e18" secondAttribute="top" id="5c6-2c-8b4"/>
+                                                <constraint firstItem="e88-64-e18" firstAttribute="bottom" secondItem="511-ef-58c" secondAttribute="bottom" id="4aa-9c-f70"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <connections>
+                                            <outlet property="skyImageView" destination="e7f-df-17f" id="279-65-fb3"/>
+                                            <outlet property="dayLabel" destination="e4e-11-df4" id="4bb-65-a41"/>
+                                            <outlet property="durationLabel" destination="95e-f3-781" id="ce5-6f-0f8"/>
+                                            <outlet property="stageLabel" destination="770-8e-e6d" id="458-06-b29"/>
+                                            <segue destination="829-0c-dc5" kind="show" identifier="showNight" id="b78-75-c7a"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                                <accessibility key="accessibilityConfiguration" identifier="sky.collection"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="c6f-27-08c" id="0f3-b7-3d3"/>
+                                    <outlet property="delegate" destination="c6f-27-08c" id="40c-f1-330"/>
+                                </connections>
+                            </collectionView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="dae-f7-72a">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="1d7-07-614">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" distribution="fill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="3c5-cb-91c">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="037-37-b73">
+                                                        <accessibility key="accessibilityConfiguration" identifier="sky.nights"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nights" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6db-86-c65">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <color key="textColor" name="Gray400"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" distribution="fill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="61b-d7-bfb">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9c7-84-e88">
+                                                        <accessibility key="accessibilityConfiguration" identifier="sky.bright"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bright" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="df0-4e-cf7">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <color key="textColor" name="Gray400"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" distribution="fill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="243-6b-275">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ccc-57-df7">
+                                                        <accessibility key="accessibilityConfiguration" identifier="sky.coinsEarned"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Coins earned" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ce4-c0-aa4">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <color key="textColor" name="Gray400"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="1d7-07-614" firstAttribute="leading" secondItem="dae-f7-72a" secondAttribute="leading" constant="12" id="740-3c-8f3"/>
+                                    <constraint firstItem="dae-f7-72a" firstAttribute="trailing" secondItem="1d7-07-614" secondAttribute="trailing" constant="12" id="7be-e9-192"/>
+                                    <constraint firstItem="1d7-07-614" firstAttribute="top" secondItem="dae-f7-72a" secondAttribute="top" constant="12" id="046-3b-1e9"/>
+                                    <constraint firstItem="dae-f7-72a" firstAttribute="bottom" secondItem="1d7-07-614" secondAttribute="bottom" constant="12" id="5cb-e5-e5f"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" customClass="PrimaryButton" customModule="SleepWell" customModuleProvider="target" id="90b-78-044">
+                                <accessibility key="accessibilityConfiguration" identifier="sky.shop"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="f5f-b7-b1e"/>
+                                </constraints>
+                                <state key="normal" title="Sky shop"/>
+                                <connections>
+                                    <segue destination="86d-e5-932" kind="show" identifier="showShop" id="2ef-49-b80"/>
+                                </connections>
+                            </button>
+                            <view contentMode="scaleToFill" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" customClass="StateView" customModule="SleepWell" customModuleProvider="target" id="0c8-64-eb2">
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <accessibility key="accessibilityConfiguration" identifier="state.view"/>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="eaf-b3-52b"/>
+                        <constraints>
+                            <constraint firstItem="bc8-6c-f9d" firstAttribute="top" secondItem="eaf-b3-52b" secondAttribute="top" constant="8" id="684-ed-27a"/>
+                            <constraint firstItem="bc8-6c-f9d" firstAttribute="leading" secondItem="eaf-b3-52b" secondAttribute="leading" constant="16" id="739-8d-f7a"/>
+                            <constraint firstItem="eaf-b3-52b" firstAttribute="trailing" secondItem="bc8-6c-f9d" secondAttribute="trailing" constant="16" id="b83-27-b5b"/>
+                            <constraint firstItem="e11-77-0a3" firstAttribute="top" secondItem="bc8-6c-f9d" secondAttribute="bottom" constant="12" id="b9d-20-64a"/>
+                            <constraint firstItem="e11-77-0a3" firstAttribute="leading" secondItem="eaf-b3-52b" secondAttribute="leading" constant="16" id="d07-6f-3e0"/>
+                            <constraint firstItem="eaf-b3-52b" firstAttribute="trailing" secondItem="e11-77-0a3" secondAttribute="trailing" constant="16" id="10c-46-9d1"/>
+                            <constraint firstItem="eb9-3d-86d" firstAttribute="top" secondItem="e11-77-0a3" secondAttribute="bottom" constant="12" id="b8f-11-5c1"/>
+                            <constraint firstItem="eb9-3d-86d" firstAttribute="leading" secondItem="eaf-b3-52b" secondAttribute="leading" constant="16" id="d73-d5-c94"/>
+                            <constraint firstItem="eaf-b3-52b" firstAttribute="trailing" secondItem="eb9-3d-86d" secondAttribute="trailing" constant="16" id="122-b4-685"/>
+                            <constraint firstItem="dae-f7-72a" firstAttribute="top" secondItem="eb9-3d-86d" secondAttribute="bottom" constant="12" id="dde-e6-155"/>
+                            <constraint firstItem="dae-f7-72a" firstAttribute="leading" secondItem="eaf-b3-52b" secondAttribute="leading" constant="16" id="f11-65-ed2"/>
+                            <constraint firstItem="eaf-b3-52b" firstAttribute="trailing" secondItem="dae-f7-72a" secondAttribute="trailing" constant="16" id="aab-4d-aef"/>
+                            <constraint firstItem="90b-78-044" firstAttribute="top" secondItem="dae-f7-72a" secondAttribute="bottom" constant="12" id="d75-7a-609"/>
+                            <constraint firstItem="90b-78-044" firstAttribute="leading" secondItem="eaf-b3-52b" secondAttribute="leading" constant="16" id="ec0-ac-69e"/>
+                            <constraint firstItem="eaf-b3-52b" firstAttribute="trailing" secondItem="90b-78-044" secondAttribute="trailing" constant="16" id="f13-64-2ff"/>
+                            <constraint firstItem="eaf-b3-52b" firstAttribute="bottom" secondItem="90b-78-044" secondAttribute="bottom" constant="12" id="803-7f-cc3"/>
+                            <constraint firstItem="0c8-64-eb2" firstAttribute="leading" secondItem="eb9-3d-86d" secondAttribute="leading" id="c96-f2-859"/>
+                            <constraint firstItem="eb9-3d-86d" firstAttribute="trailing" secondItem="0c8-64-eb2" secondAttribute="trailing" id="d97-28-f6d"/>
+                            <constraint firstItem="0c8-64-eb2" firstAttribute="top" secondItem="eb9-3d-86d" secondAttribute="top" id="687-af-4b5"/>
+                            <constraint firstItem="eb9-3d-86d" firstAttribute="bottom" secondItem="0c8-64-eb2" secondAttribute="bottom" id="737-76-6b8"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="My Night Sky" largeTitleDisplayMode="always" id="b2c-a4-17c"/>
+                    <connections>
+                        <outlet property="rangeControl" destination="bc8-6c-f9d" id="194-28-1db"/>
+                        <outlet property="periodLabel" destination="e11-77-0a3" id="cc6-2a-d51"/>
+                        <outlet property="collectionView" destination="eb9-3d-86d" id="9dd-3f-128"/>
+                        <outlet property="nightsLabel" destination="037-37-b73" id="e93-a2-47c"/>
+                        <outlet property="brightLabel" destination="9c7-84-e88" id="c7a-e6-b2f"/>
+                        <outlet property="coinsLabel" destination="ccc-57-df7" id="cdc-50-79c"/>
+                        <outlet property="stateView" destination="0c8-64-eb2" id="fdb-4b-345"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="78c-80-494" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="450" y="0.0"/>
+        </scene>
+        <!--SkyNightDetailViewController-->
+        <scene sceneID="9f6-d9-a4a">
+            <objects>
+                <viewController storyboardIdentifier="SkyNightDetail" id="829-0c-dc5" customClass="SkyNightDetailViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="b53-b3-819">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="43a-fe-5eb">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="ace-bf-430">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" distribution="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="796-3c-8cc">
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sparkles" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="d67-e0-0e2">
+                                                        <color key="tintColor" name="Purple300"/>
+                                                        <accessibility key="accessibilityConfiguration" identifier="detail.image"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="160" id="c08-fb-a9b"/>
+                                                            <constraint firstAttribute="height" constant="160" id="b0a-09-95b"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Night" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8d0-ad-81d">
+                                                        <accessibility key="accessibilityConfiguration" identifier="detail.title"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sky" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="36d-c7-7de">
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <color key="textColor" name="Purple300"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="6b2-e4-374">
+                                                        <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    </activityIndicatorView>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="a15-f2-e25">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="60c-73-9b9">
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="105-e8-aa8">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sleep" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="804-76-26d">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="294-82-70f">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="detail.sleepValueLabel"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="7d3-91-e0e">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Duration" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="c45-95-fdc">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="66b-c2-88d">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="detail.durationValueLabel"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="e89-61-9bc">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Stage" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="617-35-107">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3b3-00-96f">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="detail.stageValueLabel"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="399-b0-8a1">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Coins" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="4f9-f6-0bc">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="a69-f4-f79">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="detail.coinsValueLabel"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="60c-73-9b9" firstAttribute="leading" secondItem="a15-f2-e25" secondAttribute="leading" constant="16" id="8ee-63-3c6"/>
+                                                    <constraint firstItem="a15-f2-e25" firstAttribute="trailing" secondItem="60c-73-9b9" secondAttribute="trailing" constant="16" id="296-4f-205"/>
+                                                    <constraint firstItem="60c-73-9b9" firstAttribute="top" secondItem="a15-f2-e25" secondAttribute="top" constant="16" id="dd0-ed-032"/>
+                                                    <constraint firstItem="a15-f2-e25" firstAttribute="bottom" secondItem="60c-73-9b9" secondAttribute="bottom" constant="16" id="4ac-43-064"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a5f-26-f48">
+                                                <accessibility key="accessibilityConfiguration" identifier="detail.description"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <color key="textColor" name="Gray400"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="70b-43-c80"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="4fb-c4-385"/>
+                                <constraints>
+                                    <constraint firstItem="ace-bf-430" firstAttribute="leading" secondItem="70b-43-c80" secondAttribute="leading" constant="20" id="61a-b8-548"/>
+                                    <constraint firstItem="70b-43-c80" firstAttribute="trailing" secondItem="ace-bf-430" secondAttribute="trailing" constant="20" id="884-ba-53c"/>
+                                    <constraint firstItem="ace-bf-430" firstAttribute="top" secondItem="70b-43-c80" secondAttribute="top" constant="12" id="5ab-b7-95e"/>
+                                    <constraint firstItem="70b-43-c80" firstAttribute="bottom" secondItem="ace-bf-430" secondAttribute="bottom" constant="24" id="0ea-8e-7fa"/>
+                                    <constraint firstItem="ace-bf-430" firstAttribute="width" secondItem="4fb-c4-385" secondAttribute="width" constant="-40" id="978-4e-67a"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="57a-5a-99e"/>
+                        <constraints>
+                            <constraint firstItem="43a-fe-5eb" firstAttribute="top" secondItem="57a-5a-99e" secondAttribute="top" id="45a-1f-280"/>
+                            <constraint firstItem="43a-fe-5eb" firstAttribute="leading" secondItem="b53-b3-819" secondAttribute="leading" id="a0a-4d-d13"/>
+                            <constraint firstItem="b53-b3-819" firstAttribute="trailing" secondItem="43a-fe-5eb" secondAttribute="trailing" id="dca-c4-9f7"/>
+                            <constraint firstItem="b53-b3-819" firstAttribute="bottom" secondItem="43a-fe-5eb" secondAttribute="bottom" id="c4c-c0-848"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Night" largeTitleDisplayMode="never" id="81e-36-e9c"/>
+                    <connections>
+                        <outlet property="skyImageView" destination="d67-e0-0e2" id="0fd-d0-7ed"/>
+                        <outlet property="titleLabel" destination="8d0-ad-81d" id="cbc-95-5f4"/>
+                        <outlet property="subtitleLabel" destination="36d-c7-7de" id="e80-ef-384"/>
+                        <outlet property="loadingIndicator" destination="6b2-e4-374" id="569-3e-690"/>
+                        <outlet property="sleepValueLabel" destination="294-82-70f" id="2a0-37-a62"/>
+                        <outlet property="durationValueLabel" destination="66b-c2-88d" id="559-64-b7c"/>
+                        <outlet property="stageValueLabel" destination="3b3-00-96f" id="0c1-e4-056"/>
+                        <outlet property="coinsValueLabel" destination="a69-f4-f79" id="418-b9-43f"/>
+                        <outlet property="descriptionLabel" destination="a5f-26-f48" id="2b0-91-591"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="22f-bd-237" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="0.0"/>
+        </scene>
+        <!--ShopViewController-->
+        <scene sceneID="1ba-8e-4dc">
+            <objects>
+                <viewController storyboardIdentifier="Shop" id="86d-e5-932" customClass="ShopViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="3b0-94-b27">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5fc-d7-3f0">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Choose what grows on your sky tonight" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="749" translatesAutoresizingMaskIntoConstraints="NO" id="966-74-e99">
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" name="Gray400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Coins" translatesAutoresizingMaskIntoConstraints="NO" id="373-f3-9f3">
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="24" id="fd6-fc-1f5"/>
+                                            <constraint firstAttribute="height" constant="24" id="66b-42-695"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="751" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="470-80-f28">
+                                        <accessibility key="accessibilityConfiguration" identifier="shop.balance"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="92" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="f1a-7f-98e">
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <accessibility key="accessibilityConfiguration" identifier="shop.table"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="ShopItemCell" customClass="ShopItemCell" customModule="SleepWell" customModuleProvider="target" id="224-f3-9bf">
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="224-f3-9bf" id="f70-ed-310">
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="eaf-3b-178">
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="2ff-95-e00">
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sparkles" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="555-82-e0c">
+                                                                    <color key="tintColor" name="Purple300"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="56" id="3a7-f3-e18"/>
+                                                                        <constraint firstAttribute="height" constant="56" id="cd5-df-c8e"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" translatesAutoresizingMaskIntoConstraints="NO" id="b13-da-99b">
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Star" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a1d-d3-7db">
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Owned" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="720-4c-102">
+                                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                            <color key="textColor" name="Gray400"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalHuggingPriority="751" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="d6a-8c-862">
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="76" id="508-bc-894"/>
+                                                                        <constraint firstAttribute="height" constant="36" id="43d-fa-5a5"/>
+                                                                    </constraints>
+                                                                    <state key="normal" title="Buy"/>
+                                                                    <buttonConfiguration key="configuration" style="filled" title="Buy" cornerStyle="capsule"><fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="15"/><color key="baseBackgroundColor" name="Purple500"/><color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></buttonConfiguration>
+                                                                    <connections>
+                                                                        <action selector="actionTapped:" destination="224-f3-9bf" eventType="touchUpInside" id="46c-27-b8b"/>
+                                                                    </connections>
+                                                                </button>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="2ff-95-e00" firstAttribute="leading" secondItem="eaf-3b-178" secondAttribute="leading" constant="12" id="c5b-56-c59"/>
+                                                        <constraint firstItem="eaf-3b-178" firstAttribute="trailing" secondItem="2ff-95-e00" secondAttribute="trailing" constant="12" id="e52-ae-bb1"/>
+                                                        <constraint firstItem="2ff-95-e00" firstAttribute="top" secondItem="eaf-3b-178" secondAttribute="top" constant="12" id="2da-51-e4a"/>
+                                                        <constraint firstItem="eaf-3b-178" firstAttribute="bottom" secondItem="2ff-95-e00" secondAttribute="bottom" constant="12" id="efc-9a-62d"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="eaf-3b-178" firstAttribute="leading" secondItem="f70-ed-310" secondAttribute="leading" constant="16" id="954-b2-7df"/>
+                                                <constraint firstItem="f70-ed-310" firstAttribute="trailing" secondItem="eaf-3b-178" secondAttribute="trailing" constant="16" id="ef7-b2-c2e"/>
+                                                <constraint firstItem="eaf-3b-178" firstAttribute="top" secondItem="f70-ed-310" secondAttribute="top" constant="6" id="82d-d5-1b2"/>
+                                                <constraint firstItem="f70-ed-310" firstAttribute="bottom" secondItem="eaf-3b-178" secondAttribute="bottom" constant="6" id="3cc-ab-ca5"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="cardView" destination="eaf-3b-178" id="429-7b-f4c"/>
+                                            <outlet property="itemImageView" destination="555-82-e0c" id="e34-d7-5b8"/>
+                                            <outlet property="nameLabel" destination="a1d-d3-7db" id="eb1-94-20d"/>
+                                            <outlet property="detailLabel" destination="720-4c-102" id="036-a2-659"/>
+                                            <outlet property="actionButton" destination="d6a-8c-862" id="941-a3-c4c"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="86d-e5-932" id="a1d-29-856"/>
+                                </connections>
+                            </tableView>
+                            <view contentMode="scaleToFill" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" customClass="StateView" customModule="SleepWell" customModuleProvider="target" id="832-be-bc3">
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <accessibility key="accessibilityConfiguration" identifier="state.view"/>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="b8c-d0-7a8"/>
+                        <constraints>
+                            <constraint firstItem="5fc-d7-3f0" firstAttribute="top" secondItem="b8c-d0-7a8" secondAttribute="top" constant="8" id="5e3-a8-3f3"/>
+                            <constraint firstItem="5fc-d7-3f0" firstAttribute="leading" secondItem="b8c-d0-7a8" secondAttribute="leading" constant="16" id="3c2-cb-281"/>
+                            <constraint firstItem="b8c-d0-7a8" firstAttribute="trailing" secondItem="5fc-d7-3f0" secondAttribute="trailing" constant="16" id="5b4-4e-721"/>
+                            <constraint firstItem="f1a-7f-98e" firstAttribute="top" secondItem="5fc-d7-3f0" secondAttribute="bottom" constant="12" id="8ac-d0-8b5"/>
+                            <constraint firstItem="f1a-7f-98e" firstAttribute="leading" secondItem="3b0-94-b27" secondAttribute="leading" id="386-a2-ad9"/>
+                            <constraint firstItem="3b0-94-b27" firstAttribute="trailing" secondItem="f1a-7f-98e" secondAttribute="trailing" id="2a5-3d-3f9"/>
+                            <constraint firstItem="3b0-94-b27" firstAttribute="bottom" secondItem="f1a-7f-98e" secondAttribute="bottom" id="69b-93-b34"/>
+                            <constraint firstItem="832-be-bc3" firstAttribute="leading" secondItem="f1a-7f-98e" secondAttribute="leading" id="e6c-a9-cf2"/>
+                            <constraint firstItem="f1a-7f-98e" firstAttribute="trailing" secondItem="832-be-bc3" secondAttribute="trailing" id="14b-5a-bf1"/>
+                            <constraint firstItem="832-be-bc3" firstAttribute="top" secondItem="f1a-7f-98e" secondAttribute="top" id="03b-5c-c95"/>
+                            <constraint firstItem="f1a-7f-98e" firstAttribute="bottom" secondItem="832-be-bc3" secondAttribute="bottom" id="51e-1d-200"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Sky shop" largeTitleDisplayMode="never" id="84f-c6-eaf"/>
+                    <connections>
+                        <outlet property="balanceLabel" destination="470-80-f28" id="acb-9a-165"/>
+                        <outlet property="tableView" destination="f1a-7f-98e" id="a4f-c4-74f"/>
+                        <outlet property="stateView" destination="832-be-bc3" id="aae-16-04c"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="5b6-1b-bea" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1350" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="Coins" width="32" height="32"/>
+        <image name="sparkles" catalog="system" width="128" height="128"/>
+        <namedColor name="Gray400">
+            <color red="0.603922" green="0.631373" blue="0.682353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Green400">
+            <color red="0.317647" green="0.843137" blue="0.443137" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple300">
+            <color red="0.772549" green="0.694118" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple500">
+            <color red="0.552941" green="0.317647" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
