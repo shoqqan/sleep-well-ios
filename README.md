@@ -21,7 +21,7 @@ A sleep tracker that turns every good night into a new object on your personal n
 
 ## API
 
-The app talks to its own backend, [`sleep-well-backend`](../sleep-well-backend): NestJS + Fastify, PostgreSQL + Prisma, JWT auth.
+The app talks to its own backend, [`sleep-well-backend`](https://github.com/shoqqan/sleep-well-backend): NestJS + Fastify, PostgreSQL + Prisma, JWT auth.
 
 - Docs (Swagger/OpenAPI): `http://localhost:3000/docs` when running locally, or `<your server>/docs` after deploying.
 - JSON uses snake_case. Every error has the same shape, `{ "status": 400, "message": "..." }`, and the app shows the `message` to the user.
