@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="c46-d3-b3e">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="c66-c0-a6d">
+            <objects>
+                <navigationController storyboardIdentifier="ProfileNavigation" automaticallyAdjustsScrollViewInsets="NO" id="c46-d3-b3e" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Profile" image="person.crop.circle" catalog="system" id="727-55-bfe"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="17d-1c-702">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="cb1-58-588" kind="relationship" relationship="rootViewController" id="4dd-e7-d5a"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="193-81-47f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="-900"/>
+        </scene>
+        <!--ProfileViewController-->
+        <scene sceneID="d85-ce-f56">
+            <objects>
+                <viewController storyboardIdentifier="Profile" id="cb1-58-588" customClass="ProfileViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="396-6e-467">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="093-1f-c4f">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="c03-7d-7ec">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" distribution="fill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ea4-0d-f89">
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" clipsSubviews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="33c-da-224">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="?" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e30-f8-c3a">
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="32"/>
+                                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                        <color key="backgroundColor" name="Purple500"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="88" id="b3f-07-ce2"/>
+                                                            <constraint firstAttribute="height" constant="88" id="88f-99-8eb"/>
+                                                            <constraint firstItem="e30-f8-c3a" firstAttribute="centerX" secondItem="33c-da-224" secondAttribute="centerX" id="502-9e-599"/>
+                                                            <constraint firstItem="e30-f8-c3a" firstAttribute="centerY" secondItem="33c-da-224" secondAttribute="centerY" id="9a7-e3-847"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="44"/></userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4b1-ac-e0d">
+                                                        <accessibility key="accessibilityConfiguration" identifier="profile.name"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="email" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eb1-01-bf0">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <color key="textColor" name="Gray400"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="965-db-5d5">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="68c-92-1d5">
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="b32-80-d1c">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Current streak" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="28d-1e-3c6">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="0" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="81b-1f-d62">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="profile.streak"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="e49-94-5cf">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Best streak" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="471-95-d5e">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="0" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="b15-92-1a8">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="profile.bestStreak"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="809-3b-742">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sleep hours" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="1e0-3e-38e">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="0" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="dc7-7b-a85">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="profile.sleepHours"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="6d0-11-d60">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Coins" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="067-2a-4cb">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" text="0" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="1d2-73-68d">
+                                                                        <accessibility key="accessibilityConfiguration" identifier="profile.coins"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="68c-92-1d5" firstAttribute="leading" secondItem="965-db-5d5" secondAttribute="leading" constant="16" id="842-e0-13c"/>
+                                                    <constraint firstItem="965-db-5d5" firstAttribute="trailing" secondItem="68c-92-1d5" secondAttribute="trailing" constant="16" id="dfb-65-176"/>
+                                                    <constraint firstItem="68c-92-1d5" firstAttribute="top" secondItem="965-db-5d5" secondAttribute="top" constant="16" id="9bc-ba-a41"/>
+                                                    <constraint firstItem="965-db-5d5" firstAttribute="bottom" secondItem="68c-92-1d5" secondAttribute="bottom" constant="16" id="847-f9-ba9"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CardView" customModule="SleepWell" customModuleProvider="target" id="6f8-37-a4e">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="41a-ea-cc6">
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="bell.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="762-3c-415">
+                                                                <color key="tintColor" name="Purple300"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="24" id="e54-bf-08e"/>
+                                                                    <constraint firstAttribute="height" constant="24" id="20c-3a-f5c"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="2" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" translatesAutoresizingMaskIntoConstraints="NO" id="e4c-d5-a90">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sleep reminders" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e77-fd-4ac">
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="30 minutes before bedtime" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6ee-58-b9c">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                        <color key="textColor" name="Gray400"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="d5f-05-03c">
+                                                                <accessibility key="accessibilityConfiguration" identifier="profile.reminders"/>
+                                                                <color key="onTintColor" name="Purple500"/>
+                                                                <connections>
+                                                                    <action selector="remindersChanged:" destination="cb1-58-588" eventType="valueChanged" id="dfb-80-6a9"/>
+                                                                </connections>
+                                                            </switch>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="41a-ea-cc6" firstAttribute="leading" secondItem="6f8-37-a4e" secondAttribute="leading" constant="16" id="445-07-77d"/>
+                                                    <constraint firstItem="6f8-37-a4e" firstAttribute="trailing" secondItem="41a-ea-cc6" secondAttribute="trailing" constant="16" id="5fb-6e-114"/>
+                                                    <constraint firstItem="41a-ea-cc6" firstAttribute="top" secondItem="6f8-37-a4e" secondAttribute="top" constant="12" id="5c7-4d-80d"/>
+                                                    <constraint firstItem="6f8-37-a4e" firstAttribute="bottom" secondItem="41a-ea-cc6" secondAttribute="bottom" constant="12" id="518-5f-f2e"/>
+                                                </constraints>
+                                            </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2ec-6f-79c">
+                                                <accessibility key="accessibilityConfiguration" identifier="profile.terms"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="52" id="c5f-3a-8dd"/>
+                                                </constraints>
+                                                <state key="normal" title="Terms of Use"/>
+                                                <buttonConfiguration key="configuration" style="tinted" title="Terms of Use" image="doc.text" cornerStyle="capsule"><fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="17"/><color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/><color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></buttonConfiguration>
+                                                <connections>
+                                                    <segue destination="685-58-166" kind="presentation" identifier="showTerms" id="ad7-1d-b5e"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="51e-7b-f8c">
+                                                <accessibility key="accessibilityConfiguration" identifier="profile.logout"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="52" id="e47-80-58b"/>
+                                                </constraints>
+                                                <state key="normal" title="Log out"/>
+                                                <buttonConfiguration key="configuration" style="tinted" title="Log out" cornerStyle="capsule"><fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/><color key="baseBackgroundColor" name="Orange500"/><color key="baseForegroundColor" name="Orange500"/></buttonConfiguration>
+                                                <connections>
+                                                    <action selector="logoutTapped:" destination="cb1-58-588" eventType="touchUpInside" id="148-ba-b67"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="209-b2-202"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="e01-fd-0bd"/>
+                                <constraints>
+                                    <constraint firstItem="c03-7d-7ec" firstAttribute="leading" secondItem="209-b2-202" secondAttribute="leading" constant="16" id="706-28-3af"/>
+                                    <constraint firstItem="209-b2-202" firstAttribute="trailing" secondItem="c03-7d-7ec" secondAttribute="trailing" constant="16" id="4ad-09-0bf"/>
+                                    <constraint firstItem="c03-7d-7ec" firstAttribute="top" secondItem="209-b2-202" secondAttribute="top" constant="8" id="913-44-31f"/>
+                                    <constraint firstItem="209-b2-202" firstAttribute="bottom" secondItem="c03-7d-7ec" secondAttribute="bottom" constant="24" id="d47-33-3d6"/>
+                                    <constraint firstItem="c03-7d-7ec" firstAttribute="width" secondItem="e01-fd-0bd" secondAttribute="width" constant="-32" id="c3f-3b-b8f"/>
+                                </constraints>
+                            </scrollView>
+                            <view contentMode="scaleToFill" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" customClass="StateView" customModule="SleepWell" customModuleProvider="target" id="8a9-6d-357">
+                                <color key="backgroundColor" name="BackgroundBottom"/>
+                                <accessibility key="accessibilityConfiguration" identifier="state.view"/>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="4cf-dc-e06"/>
+                        <constraints>
+                            <constraint firstItem="093-1f-c4f" firstAttribute="top" secondItem="4cf-dc-e06" secondAttribute="top" id="412-c8-d1c"/>
+                            <constraint firstItem="093-1f-c4f" firstAttribute="leading" secondItem="396-6e-467" secondAttribute="leading" id="99e-e3-c2c"/>
+                            <constraint firstItem="396-6e-467" firstAttribute="trailing" secondItem="093-1f-c4f" secondAttribute="trailing" id="42e-b9-f13"/>
+                            <constraint firstItem="396-6e-467" firstAttribute="bottom" secondItem="093-1f-c4f" secondAttribute="bottom" id="a03-f2-c12"/>
+                            <constraint firstItem="8a9-6d-357" firstAttribute="top" secondItem="4cf-dc-e06" secondAttribute="top" id="e04-79-6ca"/>
+                            <constraint firstItem="8a9-6d-357" firstAttribute="leading" secondItem="396-6e-467" secondAttribute="leading" id="f1f-15-a9b"/>
+                            <constraint firstItem="396-6e-467" firstAttribute="trailing" secondItem="8a9-6d-357" secondAttribute="trailing" id="61f-da-543"/>
+                            <constraint firstItem="396-6e-467" firstAttribute="bottom" secondItem="8a9-6d-357" secondAttribute="bottom" id="dfc-dc-a34"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Profile" largeTitleDisplayMode="always" id="666-8c-826"/>
+                    <connections>
+                        <outlet property="initialsLabel" destination="e30-f8-c3a" id="938-2c-67f"/>
+                        <outlet property="nameLabel" destination="4b1-ac-e0d" id="db9-ee-fd8"/>
+                        <outlet property="emailLabel" destination="eb1-01-bf0" id="317-63-6e2"/>
+                        <outlet property="streakLabel" destination="81b-1f-d62" id="497-bd-e3a"/>
+                        <outlet property="bestStreakLabel" destination="b15-92-1a8" id="d35-2d-317"/>
+                        <outlet property="sleepHoursLabel" destination="dc7-7b-a85" id="597-ea-3a3"/>
+                        <outlet property="coinsLabel" destination="1d2-73-68d" id="f41-db-7bc"/>
+                        <outlet property="remindersSwitch" destination="d5f-05-03c" id="142-01-5b0"/>
+                        <outlet property="stateView" destination="8a9-6d-357" id="a74-e9-485"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9c2-d2-b01" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="450" y="0.0"/>
+        </scene>
+        <!--TermsViewController-->
+        <scene sceneID="b82-f5-2d4">
+            <objects>
+                <viewController storyboardIdentifier="Terms" id="685-58-166" customClass="TermsViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="81a-f1-052">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" distribution="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="778-6c-133">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Terms of Use" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="baa-b2-54f">
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalHuggingPriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="070-53-aae">
+                                        <accessibility key="accessibilityConfiguration" identifier="terms.close"/>
+                                        <state key="normal" title="Close"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Close"><fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/><color key="baseForegroundColor" name="Purple300"/></buttonConfiguration>
+                                        <connections>
+                                            <action selector="closeTapped:" destination="685-58-166" eventType="touchUpInside" id="553-35-127"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="f59-72-a20">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SleepWell is a student project made for the iOS Development course at KBTU.&#10;&#10;1. What the app does. SleepWell helps you keep a regular sleep schedule. You start and end a night in the app, and good nights earn coins, streaks and new objects for your night sky.&#10;&#10;2. Not medical advice. The app does not diagnose or treat sleep disorders. If you have trouble sleeping for a long time, talk to a doctor.&#10;&#10;3. Your data. We store your email, name, birth year, sleep schedule and the times you go to sleep and wake up. They are used only to show your statistics and rewards. Your password is stored as a secure hash.&#10;&#10;4. Coins. Coins have no real-world value and cannot be exchanged for money.&#10;&#10;5. Your account. You can log out at any time. Ask the developer to delete your account and all of its data.&#10;&#10;6. Changes. These terms may change while the project is in development. The latest version is always in the app." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9cc-b9-9a6">
+                                        <accessibility key="accessibilityConfiguration" identifier="terms.text"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="Gray400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="783-f4-01d"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="3ec-66-448"/>
+                                <constraints>
+                                    <constraint firstItem="9cc-b9-9a6" firstAttribute="leading" secondItem="783-f4-01d" secondAttribute="leading" constant="20" id="2ed-cc-f4d"/>
+                                    <constraint firstItem="783-f4-01d" firstAttribute="trailing" secondItem="9cc-b9-9a6" secondAttribute="trailing" constant="20" id="7d4-7c-6cb"/>
+                                    <constraint firstItem="9cc-b9-9a6" firstAttribute="top" secondItem="783-f4-01d" secondAttribute="top" constant="8" id="3f2-e3-68c"/>
+                                    <constraint firstItem="783-f4-01d" firstAttribute="bottom" secondItem="9cc-b9-9a6" secondAttribute="bottom" constant="32" id="e18-89-cff"/>
+                                    <constraint firstItem="9cc-b9-9a6" firstAttribute="width" secondItem="3ec-66-448" secondAttribute="width" constant="-40" id="add-35-a1b"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="df3-99-fcd"/>
+                        <constraints>
+                            <constraint firstItem="778-6c-133" firstAttribute="top" secondItem="df3-99-fcd" secondAttribute="top" constant="16" id="b50-7f-715"/>
+                            <constraint firstItem="778-6c-133" firstAttribute="leading" secondItem="df3-99-fcd" secondAttribute="leading" constant="20" id="2d4-62-94b"/>
+                            <constraint firstItem="df3-99-fcd" firstAttribute="trailing" secondItem="778-6c-133" secondAttribute="trailing" constant="12" id="7cc-81-050"/>
+                            <constraint firstItem="f59-72-a20" firstAttribute="top" secondItem="778-6c-133" secondAttribute="bottom" constant="12" id="fda-88-8e0"/>
+                            <constraint firstItem="f59-72-a20" firstAttribute="leading" secondItem="81a-f1-052" secondAttribute="leading" id="80f-cc-931"/>
+                            <constraint firstItem="81a-f1-052" firstAttribute="trailing" secondItem="f59-72-a20" secondAttribute="trailing" id="c7e-81-fcf"/>
+                            <constraint firstItem="81a-f1-052" firstAttribute="bottom" secondItem="f59-72-a20" secondAttribute="bottom" id="739-1a-1a1"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="d12-e9-9be"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="2cc-f8-b64" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="bell.fill" catalog="system" width="128" height="128"/>
+        <image name="doc.text" catalog="system" width="128" height="128"/>
+        <image name="person.crop.circle" catalog="system" width="128" height="128"/>
+        <namedColor name="BackgroundBottom">
+            <color red="0.054902" green="0.050980" blue="0.141176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Gray400">
+            <color red="0.603922" green="0.631373" blue="0.682353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Orange500">
+            <color red="0.905882" green="0.505882" blue="0.098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple300">
+            <color red="0.772549" green="0.694118" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple500">
+            <color red="0.552941" green="0.317647" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
