@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="StateView" customModule="SleepWell" customModuleProvider="target">
+            <connections>
+                <outlet property="activityIndicator" destination="stv-ind-001" id="stv-out-001"/>
+                <outlet property="contentView" destination="stv-root-01" id="stv-out-002"/>
+                <outlet property="iconView" destination="stv-ico-001" id="stv-out-003"/>
+                <outlet property="messageLabel" destination="stv-msg-001" id="stv-out-004"/>
+                <outlet property="retryButton" destination="stv-btn-001" id="stv-out-005"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="stv-root-01">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="320"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stv-stk-001">
+                    <rect key="frame" x="24" y="99" width="272" height="122.33333333333334"/>
+                    <subviews>
+                        <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidden="YES" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="stv-ind-001">
+                            <rect key="frame" x="117.66666666666667" y="0.0" width="37" height="37"/>
+                            <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </activityIndicatorView>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="stv-ico-001">
+                            <rect key="frame" x="116" y="49" width="40" height="40"/>
+                            <color key="tintColor" name="Purple400"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="40" id="stv-c-001"/>
+                                <constraint firstAttribute="height" constant="40" id="stv-c-002"/>
+                            </constraints>
+                        </imageView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Message" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="stv-msg-001">
+                            <rect key="frame" x="105.66666666666667" y="101" width="61" height="20.333333333333329"/>
+                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                            <color key="textColor" name="Gray400"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="stv-btn-001">
+                            <rect key="frame" x="86" y="133.33333333333334" width="100" height="0.0"/>
+                            <accessibility key="accessibilityConfiguration" identifier="state.retry"/>
+                            <state key="normal" title="Try again"/>
+                            <buttonConfiguration key="configuration" style="tinted" title="Try again" cornerStyle="capsule">
+                                <color key="baseForegroundColor" name="Purple300"/>
+                                <color key="baseBackgroundColor" name="Purple500"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="retryTapped:" destination="-1" eventType="touchUpInside" id="stv-act-001"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="stv-safe-01"/>
+            <constraints>
+                <constraint firstItem="stv-stk-001" firstAttribute="centerY" secondItem="stv-root-01" secondAttribute="centerY" id="stv-c-003"/>
+                <constraint firstItem="stv-stk-001" firstAttribute="leading" secondItem="stv-root-01" secondAttribute="leading" constant="24" id="stv-c-004"/>
+                <constraint firstAttribute="trailing" secondItem="stv-stk-001" secondAttribute="trailing" constant="24" id="stv-c-005"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Gray400">
+            <color red="0.60392156862745094" green="0.63137254901960782" blue="0.68235294117647061" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple300">
+            <color red="0.77254901960784317" green="0.69411764705882351" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple400">
+            <color red="0.66274509803921566" green="0.52156862745098043" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple500">
+            <color red="0.55294117647058827" green="0.31764705882352939" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
