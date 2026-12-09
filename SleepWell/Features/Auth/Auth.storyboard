@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="6db-a2-862">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="18c-64-785">
+            <objects>
+                <navigationController storyboardIdentifier="AuthNavigation" automaticallyAdjustsScrollViewInsets="NO" id="6db-a2-862" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="0a9-45-2f4">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="6b3-78-154" kind="relationship" relationship="rootViewController" id="377-8b-235"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="113-ef-ae5" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="-900"/>
+        </scene>
+        <!--WelcomeViewController-->
+        <scene sceneID="4a9-98-e71">
+            <objects>
+                <viewController storyboardIdentifier="Welcome" id="6b3-78-154" customClass="WelcomeViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="4e5-c6-ccd">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" distribution="fill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="599-97-fc8">
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Moon" translatesAutoresizingMaskIntoConstraints="NO" id="19f-38-80e">
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="200" id="2a3-24-c46"/>
+                                            <constraint firstAttribute="height" constant="200" id="8f8-60-19f"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SleepWell" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="650-6e-3ba">
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Develop a healthy sleep habit&#10;and earn rewards for good nights" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8b4-84-baa">
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" name="Gray400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="89f-37-5eb">
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" customClass="PrimaryButton" customModule="SleepWell" customModuleProvider="target" id="216-65-407">
+                                        <accessibility key="accessibilityConfiguration" identifier="welcome.getStarted"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="513-09-fc3"/>
+                                        </constraints>
+                                        <state key="normal" title="Get started"/>
+                                        <connections>
+                                            <segue destination="140-c9-868" kind="show" identifier="showRegister" id="6a3-b1-d88"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="b01-27-fb0">
+                                        <accessibility key="accessibilityConfiguration" identifier="welcome.login"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="076-94-eeb"/>
+                                        </constraints>
+                                        <state key="normal" title="I already have an account"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="I already have an account"><fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/><color key="baseForegroundColor" name="Purple300"/></buttonConfiguration>
+                                        <connections>
+                                            <segue destination="51f-f9-242" kind="show" identifier="showLogin" id="ff7-33-34a"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="bbc-ee-36e"/>
+                        <constraints>
+                            <constraint firstItem="599-97-fc8" firstAttribute="leading" secondItem="bbc-ee-36e" secondAttribute="leading" constant="24" id="f04-a3-1cb"/>
+                            <constraint firstItem="bbc-ee-36e" firstAttribute="trailing" secondItem="599-97-fc8" secondAttribute="trailing" constant="24" id="269-72-94d"/>
+                            <constraint firstItem="599-97-fc8" firstAttribute="centerY" secondItem="bbc-ee-36e" secondAttribute="centerY" constant="-40" priority="750" id="9d9-1e-2dd"/>
+                            <constraint firstItem="599-97-fc8" firstAttribute="top" secondItem="bbc-ee-36e" secondAttribute="top" relation="greaterThanOrEqual" constant="16" id="408-87-54c"/>
+                            <constraint firstItem="89f-37-5eb" firstAttribute="top" secondItem="599-97-fc8" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="870-44-144"/>
+                            <constraint firstItem="89f-37-5eb" firstAttribute="leading" secondItem="bbc-ee-36e" secondAttribute="leading" constant="24" id="721-78-9c3"/>
+                            <constraint firstItem="bbc-ee-36e" firstAttribute="trailing" secondItem="89f-37-5eb" secondAttribute="trailing" constant="24" id="3de-c1-c33"/>
+                            <constraint firstItem="bbc-ee-36e" firstAttribute="bottom" secondItem="89f-37-5eb" secondAttribute="bottom" constant="16" id="479-b1-669"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="1a0-e3-e59"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="529-6b-00f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="450" y="0.0"/>
+        </scene>
+        <!--LoginViewController-->
+        <scene sceneID="ff9-e8-f10">
+            <objects>
+                <viewController storyboardIdentifier="Login" id="51f-f9-242" customClass="LoginViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="c3c-94-24a">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="1c2-c0-d92">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome back" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dfe-99-3f8">
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Log in to see your night sky." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="94b-c8-ccc">
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="Gray400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Email" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" customClass="FormTextField" customModule="SleepWell" customModuleProvider="target" id="69d-16-fdf">
+                                        <accessibility key="accessibilityConfiguration" identifier="login.emailField"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="7f0-2b-9dc"/>
+                                        </constraints>
+                                        <color key="backgroundColor" name="BackgroundSecondary"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" spellCheckingType="no" keyboardType="emailAddress" returnKeyType="next" textContentType="username"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" customClass="FormTextField" customModule="SleepWell" customModuleProvider="target" id="2ff-49-a90">
+                                        <accessibility key="accessibilityConfiguration" identifier="login.passwordField"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="2f2-28-990"/>
+                                        </constraints>
+                                        <color key="backgroundColor" name="BackgroundSecondary"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" spellCheckingType="no" keyboardType="default" returnKeyType="next" secureTextEntry="YES" textContentType="password"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="443-0a-f6f">
+                                        <accessibility key="accessibilityConfiguration" identifier="login.error"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" name="Orange500"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" customClass="PrimaryButton" customModule="SleepWell" customModuleProvider="target" id="07a-cc-fa7">
+                                        <accessibility key="accessibilityConfiguration" identifier="login.submit"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="492-85-a61"/>
+                                        </constraints>
+                                        <state key="normal" title="Log in"/>
+                                        <connections>
+                                            <action selector="loginTapped:" destination="51f-f9-242" eventType="touchUpInside" id="0b7-50-d45"/>
+                                        </connections>
+                                    </button>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="4f0-6e-527">
+                                        <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </activityIndicatorView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="48e-ae-8c7"/>
+                        <constraints>
+                            <constraint firstItem="1c2-c0-d92" firstAttribute="top" secondItem="48e-ae-8c7" secondAttribute="top" constant="24" id="769-5a-2d9"/>
+                            <constraint firstItem="1c2-c0-d92" firstAttribute="leading" secondItem="48e-ae-8c7" secondAttribute="leading" constant="24" id="c64-68-b0c"/>
+                            <constraint firstItem="48e-ae-8c7" firstAttribute="trailing" secondItem="1c2-c0-d92" secondAttribute="trailing" constant="24" id="f20-7b-46e"/>
+                            <constraint firstItem="48e-ae-8c7" firstAttribute="bottom" secondItem="1c2-c0-d92" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="078-14-0a4"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="62b-a1-090"/>
+                    <connections>
+                        <outlet property="emailField" destination="69d-16-fdf" id="90b-0f-6d3"/>
+                        <outlet property="passwordField" destination="2ff-49-a90" id="783-ad-2e6"/>
+                        <outlet property="messageLabel" destination="443-0a-f6f" id="60f-64-dca"/>
+                        <outlet property="loginButton" destination="07a-cc-fa7" id="ce7-55-452"/>
+                        <outlet property="loadingIndicator" destination="4f0-6e-527" id="9a4-3d-184"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9fb-1b-46c" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="0.0"/>
+        </scene>
+        <!--RegisterViewController-->
+        <scene sceneID="148-39-90e">
+            <objects>
+                <viewController storyboardIdentifier="Register" id="140-c9-868" customClass="RegisterViewController" customModule="SleepWell" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" customClass="GradientBackgroundView" customModule="SleepWell" customModuleProvider="target" id="af0-22-fb5">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="b42-5b-719">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Create account" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="977-66-a87">
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Track your sleep and grow your own night sky." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8e2-3c-137">
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="Gray400"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Your name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" customClass="FormTextField" customModule="SleepWell" customModuleProvider="target" id="083-dc-cb6">
+                                        <accessibility key="accessibilityConfiguration" identifier="signUp.nameField"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="8be-1e-e56"/>
+                                        </constraints>
+                                        <color key="backgroundColor" name="BackgroundSecondary"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" spellCheckingType="no" keyboardType="default" returnKeyType="next" textContentType="name"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Email" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" customClass="FormTextField" customModule="SleepWell" customModuleProvider="target" id="741-bc-3de">
+                                        <accessibility key="accessibilityConfiguration" identifier="signUp.emailField"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="9fb-e7-f74"/>
+                                        </constraints>
+                                        <color key="backgroundColor" name="BackgroundSecondary"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" spellCheckingType="no" keyboardType="emailAddress" returnKeyType="next" textContentType="username"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Password (8+ characters)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" customClass="FormTextField" customModule="SleepWell" customModuleProvider="target" id="d9a-34-438">
+                                        <accessibility key="accessibilityConfiguration" identifier="signUp.passwordField"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="c28-5a-856"/>
+                                        </constraints>
+                                        <color key="backgroundColor" name="BackgroundSecondary"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" spellCheckingType="no" keyboardType="default" returnKeyType="next" secureTextEntry="YES" textContentType="newPassword"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0d0-e6-726">
+                                        <accessibility key="accessibilityConfiguration" identifier="signUp.error"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" name="Orange500"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" customClass="PrimaryButton" customModule="SleepWell" customModuleProvider="target" id="391-b5-28e">
+                                        <accessibility key="accessibilityConfiguration" identifier="signUp.submit"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="a2b-cb-5b1"/>
+                                        </constraints>
+                                        <state key="normal" title="Sign up"/>
+                                        <connections>
+                                            <action selector="signUpTapped:" destination="140-c9-868" eventType="touchUpInside" id="515-64-50f"/>
+                                        </connections>
+                                    </button>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="b5a-58-ab9">
+                                        <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </activityIndicatorView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="96f-fb-426"/>
+                        <constraints>
+                            <constraint firstItem="b42-5b-719" firstAttribute="top" secondItem="96f-fb-426" secondAttribute="top" constant="24" id="0fd-69-63d"/>
+                            <constraint firstItem="b42-5b-719" firstAttribute="leading" secondItem="96f-fb-426" secondAttribute="leading" constant="24" id="982-a3-1ee"/>
+                            <constraint firstItem="96f-fb-426" firstAttribute="trailing" secondItem="b42-5b-719" secondAttribute="trailing" constant="24" id="34c-dc-399"/>
+                            <constraint firstItem="96f-fb-426" firstAttribute="bottom" secondItem="b42-5b-719" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="bc6-1e-572"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="26e-fd-67e"/>
+                    <connections>
+                        <outlet property="nameField" destination="083-dc-cb6" id="d48-32-39a"/>
+                        <outlet property="emailField" destination="741-bc-3de" id="951-5c-074"/>
+                        <outlet property="passwordField" destination="d9a-34-438" id="2a7-da-06b"/>
+                        <outlet property="messageLabel" destination="0d0-e6-726" id="be6-df-3b8"/>
+                        <outlet property="signUpButton" destination="391-b5-28e" id="cb6-51-af8"/>
+                        <outlet property="loadingIndicator" destination="b5a-58-ab9" id="5ce-45-866"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="934-a0-4e3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1350" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="Moon" width="200" height="200"/>
+        <namedColor name="BackgroundSecondary">
+            <color red="0.129412" green="0.121569" blue="0.266667" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Gray400">
+            <color red="0.603922" green="0.631373" blue="0.682353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Orange500">
+            <color red="0.905882" green="0.505882" blue="0.098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Purple300">
+            <color red="0.772549" green="0.694118" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
