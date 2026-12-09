@@ -1,0 +1,4 @@
+// Base URL of the SleepWell backend (github: sleep-well-backend).
+// Simulator + local backend: http://localhost:3000
+// The double slash is escaped because xcconfig treats // as a comment.
+API_BASE_URL = http:/$()/localhost:3000

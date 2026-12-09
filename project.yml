@@ -1,0 +1,78 @@
+name: SleepWell
+options:
+  bundleIdPrefix: kz.kbtu.sleepwell
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+packages:
+  Kingfisher:
+    url: https://github.com/onevcat/Kingfisher
+    from: "8.0.0"
+targets:
+  SleepWell:
+    type: application
+    platform: iOS
+    sources:
+      - path: SleepWell
+    configFiles:
+      Debug: SleepWell/Config/Config.xcconfig
+      Release: SleepWell/Config/Config.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kz.kbtu.sleepwell
+        INFOPLIST_FILE: SleepWell/Config/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+    dependencies:
+      - package: Kingfisher
+  SleepWellTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SleepWellTests
+    dependencies:
+      - target: SleepWell
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: kz.kbtu.sleepwell.tests
+  SleepWellUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SleepWellUITests
+    dependencies:
+      - target: SleepWell
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: kz.kbtu.sleepwell.uitests
+        TEST_TARGET_NAME: SleepWell
+schemes:
+  SleepWell:
+    build:
+      targets:
+        SleepWell: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - SleepWellTests
+        - SleepWellUITests

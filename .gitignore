@@ -1,0 +1,14 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcscmblueprint
+*.moved-aside
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# OS
+.DS_Store

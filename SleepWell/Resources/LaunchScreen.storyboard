@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" launchScreen="YES" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="847-cd-ddb">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--VC-->
+        <scene sceneID="c45-74-b08">
+            <objects>
+                <viewController id="847-cd-ddb" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="6ae-14-1c9">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Moon" translatesAutoresizingMaskIntoConstraints="NO" id="d3f-84-136">
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="160" id="fa5-d0-a8b"/>
+                                    <constraint firstAttribute="height" constant="160" id="3e5-9c-7ed"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SleepWell" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="NO" translatesAutoresizingMaskIntoConstraints="NO" id="438-dc-c30">
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="32"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="a43-1f-5e1"/>
+                        <color key="backgroundColor" name="BackgroundBottom"/>
+                        <constraints>
+                            <constraint firstItem="d3f-84-136" firstAttribute="centerX" secondItem="a43-1f-5e1" secondAttribute="centerX" id="68d-4f-d66"/>
+                            <constraint firstItem="d3f-84-136" firstAttribute="centerY" secondItem="a43-1f-5e1" secondAttribute="centerY" constant="-40" id="f41-50-e46"/>
+                            <constraint firstItem="438-dc-c30" firstAttribute="top" secondItem="d3f-84-136" secondAttribute="bottom" constant="16" id="f3d-8d-7a1"/>
+                            <constraint firstItem="438-dc-c30" firstAttribute="centerX" secondItem="a43-1f-5e1" secondAttribute="centerX" id="c3f-1c-656"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="" id="b8f-79-d60"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="a0c-0c-470" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="Moon" width="200" height="200"/>
+        <namedColor name="BackgroundBottom">
+            <color red="0.054902" green="0.050980" blue="0.141176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
